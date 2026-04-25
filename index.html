@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Priyaa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    color: white;
+    text-align: center;
+}
+
+/* Lock Screen */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ff4d6d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Main Content */
+#mainContent {
+    display: none;
+}
+
+/* 💖 Name Reveal */
+#nameReveal {
+    opacity: 0;
+    font-size: 40px;
+    color: #fff;
+    text-shadow: 0 0 5px #fff;
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #fff; }
+    50% { text-shadow: 0 0 20px #ff4d6d, 0 0 30px #ff4d6d; }
+    100% { text-shadow: 0 0 5px #fff; }
+}
+
+@keyframes revealName {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+/* Chat */
+.chat {
+    max-width: 300px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+.msg {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 15px;
+    max-width: 80%;
+}
+
+.me {
+    background: #ff4d6d;
+    margin-left: auto;
+}
+
+.her {
+    background: white;
+    color: black;
+}
+
+/* ✨ Surprise Animation */
+#surprise {
+    display: none;
+    opacity: 0;
+    transition: 1s;
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🔐 Lock Screen -->
+<div id="lockScreen">
+    <h2>🔐 Enter Password</h2>
+    <p>Hint: kunals nickname 😉</p>
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="checkPassword()">Unlock ❤️</button>
+    <p id="error" style="color: yellow;"></p>
+</div>
+
+<!-- 💖 Main Website -->
+<div id="mainContent">
+
+<h1>
+    Happy Birthday 
+    <span id="nameReveal">Priyaa</span> 🎂❤️
+</h1>
+
+<p>From your Kunnuu 💖</p>
+
+<div id="countdown"></div>
+<button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+<div id="surprise">
+💌 Happy Birthday, my love ❤️<br><br>
+Baby, there are three dates that are very special to me.
+The first is 11th December 2025 — that’s the day we talked for the first time on chat.
+The second is 1st January 2026 — I don’t even need to explain why that one is special.
+And the last, and the most special of all, is 25th May — your birthday. I’ve been waiting for this day the most… my bubu’s birthday.
+
+Happiest birthday, bubu 🎂
+I pray to God that all your dreams come true, and that I get to be a part of your life. Stay happy always.
+
+Happiest birthday, my girl ❤️
+On this special day, I just want to remind you how incredibly important you are to me. You are not just my girlfriend, you are my happiness, my peace, and the most beautiful part of my life. Ever since you came into my world, everything feels brighter and more meaningful. Your smile has the power to fix my worst days, and your presence makes even the simplest moments feel unforgettable.<br><br>
+
+I truly feel lucky to have someone like you who understands me, supports me, and stands by me no matter what. You have such a pure heart, such a kind soul, and such a wonderful way of making everyone around you feel special—and I’m the luckiest one to experience that love every day.<br><br>
+
+On your birthday, I wish you endless happiness, success in everything you dream of, and a life filled with love and positivity. I hope all your wishes come true and you achieve everything your heart desires.
+
+
+You are the reason my bad days don’t stay bad for long 🥺❤🫂
+<br><br>
+
+Mujhe To Bass Tu Hi Chahiye 💕<br>
+Na Tere Jaisa Chahiye, Na Tujhse Behtar Chahiye<br>
+Tujhse Mohhbat Karna Galat Hai To Mujhe Iski Saja Chahiye<br>
+Lekin Us Saja Ke Bad Mujhe Bas Tu Chahiye 💖<br><br>
+
+Forever yours ❤️ Kunnuu
+</div>
+
+</div>
+
+<script>
+
+/* 🔐 Password Check + Animation */
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+    
+    if(pass === "kunnuu") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+        let name = document.getElementById("nameReveal");
+        name.style.animation = "revealName 1.5s ease forwards, glow 2s infinite 1.5s";
+    } else {
+        document.getElementById("error").innerText = "Wrong password 😢";
+    }
+}
+
+/* ⌨️ Enter key unlock */
+document.getElementById("password").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        checkPassword();
+    }
+});
+
+/* ⏳ Countdown Fix */
+var birthday = new Date("May 25, 2026 00:00:00").getTime();
+
+setInterval(function() {
+    var now = new Date().getTime();
+    var d = birthday - now;
+
+    if (d <= 0) {
+        document.getElementById("countdown").innerHTML = "🎉 It's her birthday today ❤️";
+        return;
+    }
+
+    var days = Math.floor(d / (1000*60*60*24));
+    var hours = Math.floor((d % (1000*60*60*24))/(1000*60*60));
+    var minutes = Math.floor((d % (1000*60*60))/(1000*60));
+    var seconds = Math.floor((d % (1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+    "⏳ " + days + "d " + hours + "h " + minutes + "m " + seconds + "s left";
+}, 1000);
+
+/* 🎁 Surprise Animation */
+function showSurprise() {
+    let s = document.getElementById("surprise");
+    s.style.display = "block";
+    setTimeout(() => s.style.opacity = 1, 100);
+}
+
+/* ❤️ Falling Hearts */
+function createHeart() {
+    const h = document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random()*3+2) + "s";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
